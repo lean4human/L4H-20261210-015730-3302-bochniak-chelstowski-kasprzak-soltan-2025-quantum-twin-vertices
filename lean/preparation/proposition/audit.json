@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two layers contain all ten vertices, and the interlayer edges join corresponding vertices. This yields the prism on K₅ named before Question 3.17.",
+      "clause": "prism",
+      "conclusion": "The prism component of universal absence excludes the distinct pair of homomorphisms for this graph into each allowed B.",
+      "definitions": "The two complete graphs have vertex types Fin 2 and Fin 5. The graph product is Cartesian, changing exactly one coordinate along an edge.",
+      "dependencies": "Mathlib completeGraph and the SimpleGraph Cartesian product supply this definition. The fixed upstream result includes the same product on the same types.",
+      "hypotheses": "Both factors are finite simple graphs. The proposition uses the named graph and places no extra premise on its determinant or its symmetry group.",
+      "nonvacuity": "The concrete product vertex type has ten elements. The distinguished graph exists independently of any choice of homomorphisms or target algebra.",
+      "quantifiers": "The first candidate is one fixed graph on ten vertices. Its witness is tested for every target algebra in the universal exclusion.",
+      "scope_and_credit": "Proposition 3.16 and the paragraph preceding Question 3.17 identify this candidate. TrureTuring supplies the subsequent algebraic exclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cycle of length three has the three triangle edges, and the cycle of length four has the four square edges. The product has twelve vertices.",
+      "clause": "cycle-product",
+      "conclusion": "The second conjunct of universal absence excludes the required algebraic pair on this cycle product for every allowed target algebra.",
+      "definitions": "The factors are cycles of lengths four and three. Mathlib constructs their Cartesian product on Fin 4 × Fin 3.",
+      "dependencies": "Mathlib cycleGraph and the SimpleGraph Cartesian product define this candidate. The upstream cycleProduct expands to the same Lean expression.",
+      "hypotheses": "The factors have cycle adjacency and carry no additional conditions from the search among connected vertex-transitive graphs in Proposition 3.16.",
+      "nonvacuity": "Both cycles have vertices and edges. The product is a specified connected graph with four neighbors at each vertex.",
+      "quantifiers": "The second candidate is the fixed twelve-vertex graph. Its witness is tested over the same universal range of target algebras as the other candidates.",
+      "scope_and_credit": "The statement of Proposition 3.16, its matrix label and the paragraph before Question 3.17 identify C₄ □ C₃. Its exclusion comes from TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal strings give distance zero. Strings differing in more than one coordinate give distance at least two, so neither case creates an edge.",
+      "clause": "tesseract",
+      "conclusion": "The third conjunct excludes algebraic twins on the tesseract into every allowed target algebra.",
+      "definitions": "Fin 4 → Bool gives four Boolean coordinates, and distance one means the vertices differ at exactly one coordinate.",
+      "dependencies": "The target gives the Boolean graph directly using Mathlib hammingDist. Upstream claim contains the same graph expression and result uses its hypercube identity.",
+      "hypotheses": "The graph is undirected because Hamming distance is symmetric. The distance from a string to itself is zero, giving the loopless simple graph.",
+      "nonvacuity": "The vertex type has sixteen strings, and changing any one coordinate gives an adjacent vertex. This is the tesseract named by the paper.",
+      "quantifiers": "The third candidate is the single four-dimensional cube. All pairs of its vertices are tested by the Hamming-distance predicate.",
+      "scope_and_credit": "The candidate paragraph on page 13 adds the sixteen-vertex tesseract. The compact quantum symmetry group named there is background for the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A row with no neighbors gives the zero sum. The function remains in the same domain, and symmetry makes either edge notation y ∼ x or x ∼ y equivalent.",
+      "clause": "adjacency",
+      "conclusion": "The Lean operator acts by the neighbor sum given in the manuscript. It supplies the common input to each homomorphism in the witness.",
+      "definitions": "The vertex function type has pointwise complex algebra operations. Matrix.toLin' applies the zero-one adjacency matrix with row x to the function column.",
+      "dependencies": "The target uses SimpleGraph.adjMatrix and Matrix.toLin' from Mathlib. The upstream adjacency operator has the same defining expression.",
+      "hypotheses": "The adjacency definition uses a finite vertex type and a simple graph. The fixed graphs satisfy symmetry and lack of loops.",
+      "nonvacuity": "Each specified graph has edges, so the neighbor operator acts nontrivially on some vertex indicator. The source allows singular adjacency matrices.",
+      "quantifiers": "The operator acts on every complex-valued vertex function. Its value at each x sums over all adjacent vertices y.",
+      "scope_and_credit": "Section 1.1 fixes the classical adjacency matrix and Section 3.1 uses its action on point indicators. The frozen manuscript writes this operator as a sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same map twice fails the inequality even when it agrees with itself after adjacency. A subsingleton codomain likewise supplies no distinct maps.",
+      "clause": "distinct-homomorphisms",
+      "conclusion": "HasTwinsIn requires existence of a distinct pair. In the source, any two distinct actions give a distinct pair after retaining their underlying maps.",
+      "definitions": "The Lean AlgHom type specifies unit-preserving complex algebra homomorphisms. The inequality concerns the maps themselves.",
+      "dependencies": "Mathlib AlgHom supplies the scalar and unit laws. Definition 3.8 supplies distinct actions and the manuscript explains the passage to the underlying maps.",
+      "hypotheses": "The codomain carries Ring and Algebra ℂ instances in the fixed Lean universe. Compact quantum group actions provide maps of this algebraic type.",
+      "nonvacuity": "The quantifier allows concrete nonzero complex algebras and tests actual map inequality. It introduces no assumption that a witness already exists.",
+      "quantifiers": "For a fixed graph and target algebra B the witness quantifies two maps from the same domain to the same codomain and requires their inequality.",
+      "scope_and_credit": "The authors require distinct actions of one compact quantum group. The TrureTuring algebraic formulation allows arbitrary complex algebra codomains in its universe.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singular adjacency operator is permitted. Agreement is tested on its outputs for every f, including functions in its kernel.",
+      "clause": "post-adjacency-agreement",
+      "conclusion": "The two homomorphisms agree on every adjacency output. The witness also requires the two original homomorphisms to differ.",
+      "definitions": "Equation (4) equates the two maps obtained by first applying adjacency and then applying the respective action. The Lean equality is its pointwise form.",
+      "dependencies": "The condition uses the frozen adjacency operator and the coercion from AlgHom to a function. The upstream HasTwinsIn has the same two witness conditions.",
+      "hypotheses": "The two maps have the same domain and codomain. In the source the same compact quantum group provides that codomain.",
+      "nonvacuity": "The fixed graphs have nonzero adjacency operators, so the quantified equality compares images of nonzero adjacency outputs as well as zero.",
+      "quantifiers": "The graph, codomain and two maps are held fixed while f ranges over the entire complex function algebra.",
+      "scope_and_credit": "The equality and order of composition come directly from Definition 3.8 and equation (4), on page 10 of the preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bridge uses the same H for both maps and allows a noncommutative target. It uses no inverse of the adjacency operator.",
+      "clause": "action-to-algebra",
+      "conclusion": "Every source witness produces an algebraic witness of the kind described by HasTwinsIn. The algebraic exclusion therefore implies absence of source witnesses.",
+      "definitions": "The codomain C(G) tensor C(H) is a unital complex algebra. Each action gives an underlying unital complex algebra homomorphism with domain C(G).",
+      "dependencies": "The mathematical bridge uses the action convention in Section 1.2 and Definition 3.8. The Lean file formalizes the algebraic witness predicate.",
+      "hypotheses": "The source requires actions on the graph, including its action axioms and preservation conditions. Passing to the underlying maps retains distinctness and equation (4).",
+      "nonvacuity": "The compact quantum group action framework gives actual map domains and codomains. The source permits a group witness of any allowed compact quantum group.",
+      "quantifiers": "For each of the three fixed graphs, a source witness uses one compact quantum group for both actions and hence a shared target algebra B.",
+      "scope_and_credit": "Bochniak, Chełstowski, Kasprzak and Sołtan supply the action-based question. The manuscript describes the algebraic strengthening used for its negative answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The disproof must establish all three exclusions. The universal B binder is shared, so an algebraic witness in any of the three graphs would make the target true.",
+      "clause": "question-and-direction",
+      "conclusion": "The fixed exclusion is the disproof of this positive target. By the action-to-algebra passage it gives a negative answer separately for every graph in Question 3.17.",
+      "definitions": "HasTwinsIn contains a distinct pair with pointwise agreement after adjacency. The outer negation in wishpool_target_prop places existence on the positive side.",
+      "dependencies": "The frozen target depends on its three graph abbreviations and HasTwinsIn. The pinned result has the identical universal exclusion after the definitions are unfolded.",
+      "hypotheses": "The three graphs are fixed and B has Ring and Algebra ℂ structure in Type. The target adds no assumption of commutativity, finite dimension, or invertible adjacency.",
+      "nonvacuity": "The three graphs have ten, twelve and sixteen vertices. The target ranges over actual unital algebras such as ℂ and imposes distinctness on the candidate maps.",
+      "quantifiers": "The complement is universal in B and includes three conjuncts, one for each named graph. Classically the target asserts existence for at least one graph and some B.",
+      "scope_and_credit": "The four paper authors asked Question 3.17. The pinned TrureTuring result establishes the stronger exclusion, and the general classical comparison has a separate source coordinate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd936602919b78f8a5757e0d715dfc938f9098c76ce9638873a1d45efae76975",
+  "repository": "lean4human/L4H-20261210-015730-3302-bochniak-chelstowski-kasprzak-soltan-2025-quantum-twin-vertices",
+  "reviewer_operation": "site-review-u_uXaicmkfkKd33nqa0dBYYaahfnd7B2AB4lUlN51Fk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete Question 3.17 refers to precisely the three graphs in the preceding paragraph. The clause coverage includes their graph definitions, the classical function algebra and adjacency, the distinct actions of one compact quantum group and equation (4). The manuscript explains that the positive Lean target represents the existence of an algebraic witness on at least one candidate. The universal algebraic exclusion therefore answers the three action questions negatively through the underlying algebra homomorphisms. The opening general comparison in Section 3.2 has a separate scope.",
+  "source_digest": "3346ae5796291b49cf01354a202ed9626763966e5a4e5445e1022639d2eca4a5",
+  "target_id": "proposition"
+}
