@@ -24,6 +24,30 @@
           "value": "三张候选图的邻接矩阵均为奇异矩阵，且各顶点的开邻域互不相同。这个问题检验在没有普通孪生顶点的情形下，两个紧量子群作用能否在与邻接算子复合后相同。"
         }
       },
+      "review": {
+        "boundary_cases": "The cube uses Hamming distance one. The fixed products use the indicated factor orders. Singular adjacency is allowed, and equality is required on all adjacency outputs.",
+        "correspondence": {
+          "conclusion": "The positive Lean target is the negation of the universal algebraic exclusion. Refuting it by establishing universal exclusion settles all three source questions negatively.",
+          "correspondence": "From two distinct actions, retain the two underlying unital complex algebra homomorphisms into the shared tensor product codomain. Equality of the compositions becomes pointwise equality after adjacency. This forward implication transfers universal algebraic absence to the source.",
+          "definitions": "Definition 3.8 and equation (4) require distinct actions of one compact quantum group agreeing after adjacency. The manuscript and Lean use the pointwise complex function algebra and the usual adjacency matrix of each named graph.",
+          "hypotheses": "The target fixes finite simple graphs and takes an arbitrary unital associative complex algebra in the frozen Lean universe. The paper requires both maps to be graph actions of the same compact quantum group.",
+          "reviewer": "site-review-u_uXaicmkfkKd33nqa0dBYYaahfnd7B2AB4lUlN51Fk",
+          "scope": "The approved scope is Question 3.17 and its three named cases. An algebraic witness alone would require further argument to obtain an action witness. The opening question of Section 3.2 ranges over all finite classical simple graphs and has its own source coordinate.",
+          "source_statement": "Question 3.17 on page 13 asks whether each of the prism, the cycle product, and the tesseract has quantum twins. The preceding paragraph supplies its three referents."
+        },
+        "dependencies": "The target uses Mathlib graph products, cycle graphs, Hamming distance, adjacency matrices and AlgHom. The proof citation pins TrureTuring commit 127a4c4469f9961df7d842b65d95551a569210a7. The action-to-algebra passage is the manuscript's mathematical interpretation.",
+        "domains": "Graph vertices are Fin 2 × Fin 5, Fin 4 × Fin 3, and Fin 4 → Bool. Maps have domain V → ℂ and common codomain B with Ring and Algebra ℂ structure in Type.",
+        "evidence": {
+          "audit_sha256": "7e0988d2ee0418df031b1cc330b3bac12d925fa44c20f24b85a9bb7230401cad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd936602919b78f8a5757e0d715dfc938f9098c76ce9638873a1d45efae76975"
+        },
+        "nonvacuity": "The finite vertex types have ten, twelve and sixteen elements. The source asks about distinct pairs and the target quantifies over a concrete nonempty class of algebras that includes ℂ.",
+        "preparer": "site-publication-6347bc417b385993f798869bc325cce8c1f74322",
+        "reviewer": "site-review-u_uXaicmkfkKd33nqa0dBYYaahfnd7B2AB4lUlN51Fk",
+        "source_sha256": "3346ae5796291b49cf01354a202ed9626763966e5a4e5445e1022639d2eca4a5",
+        "target_digest": "4399b1d09d0c6b563e9d8d2135b969a780a31459906e9d6bbd3eba6be6029900"
+      },
       "source": {
         "authors": [
           "Arkadiusz Bochniak",
@@ -37,7 +61,7 @@
         "revision": "6347bc417b385993f798869bc325cce8c1f74322",
         "sha256": "3346ae5796291b49cf01354a202ed9626763966e5a4e5445e1022639d2eca4a5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4399b1d09d0c6b563e9d8d2135b969a780a31459906e9d6bbd3eba6be6029900"
     }
   }
