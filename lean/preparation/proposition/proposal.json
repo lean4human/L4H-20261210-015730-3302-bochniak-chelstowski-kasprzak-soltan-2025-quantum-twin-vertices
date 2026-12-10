@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each of the three classical graphs $K_2\\mathbin{\\square}K_5$",
+      "id": "prism",
+      "lean_fragment": "completeGraph (Fin 2) □ completeGraph (Fin 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$C_4\\mathbin{\\square}C_3$, and the tesseract $Q_4$",
+      "id": "cycle-product",
+      "lean_fragment": "abbrev BochniakQuantumTwins.cycleProduct : SimpleGraph (Fin 4 × Fin 3) :=\n  cycleGraph 4 □ cycleGraph 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices of $Q_4$ are bit strings in $\\{0,1\\}^4$, with adjacency at Hamming distance $1$.",
+      "id": "tesseract",
+      "lean_fragment": "abbrev BochniakQuantumTwins.tesseract : SimpleGraph (Fin 4 → Bool) :=\n  { Adj u v := hammingDist u v = 1\n    symm := ⟨fun _ _ h => by rwa [hammingDist_comm]⟩\n    loopless := ⟨fun _ h => by simp at h⟩ }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The function algebra $C(G)=\\mathbb C^{V(G)}$ has pointwise operations and $(A_Gf)(x)=\\sum_{y\\sim_G x}f(y)$.",
+      "id": "adjacency",
+      "lean_fragment": "    (G : SimpleGraph V) : (V → ℂ) →ₗ[ℂ] (V → ℂ) :=\n  Matrix.toLin' (G.adjMatrix ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct unital complex algebra homomorphisms $\\rho_1,\\rho_2\\colon\\mathbb C^{V(G)}\\to B$",
+      "id": "distinct-homomorphisms",
+      "lean_fragment": "  ∃ ρ₁ ρ₂ : (V → ℂ) →ₐ[ℂ] B, ρ₁ ≠ ρ₂ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the equality holds on every $f\\in C(G)$",
+      "id": "post-adjacency-agreement",
+      "lean_fragment": "    ∀ f, ρ₁ (BochniakQuantumTwins.adjacencyOperator G f) =\n      ρ₂ (BochniakQuantumTwins.adjacencyOperator G f)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a pair of actions of the same compact quantum group $H$ on $G$, take $B=C(G)\\otimes C(H)$ and use the underlying algebra homomorphisms.",
+      "id": "action-to-algebra",
+      "lean_fragment": "    (G : SimpleGraph V) (B : Type) [Ring B] [Algebra ℂ B] : Prop :=\n  ∃ ρ₁ ρ₂ : (V → ℂ) →ₐ[ℂ] B, ρ₁ ≠ ρ₂ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each of the three classical graphs $K_2\\mathbin{\\square}K_5$, $C_4\\mathbin{\\square}C_3$, and the tesseract $Q_4$, does it have quantum twin vertices in the sense of Definition 3.8?\n\nThe Lean target asks whether, for at least one of these graphs $G$ and some unital complex algebra $B$, there are distinct unital complex algebra homomorphisms $\\rho_1,\\rho_2\\colon\\mathbb C^{V(G)}\\to B$ with $\\rho_1\\circ A_G=\\rho_2\\circ A_G$.",
+      "id": "question-and-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ¬ (∀ (B : Type) [Ring B] [Algebra ℂ B],\n    ¬ BochniakQuantumTwins.HasTwinsIn BochniakQuantumTwins.prism B ∧\n    ¬ BochniakQuantumTwins.HasTwinsIn BochniakQuantumTwins.cycleProduct B ∧\n    ¬ BochniakQuantumTwins.HasTwinsIn BochniakQuantumTwins.tesseract B)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6347bc417b385993f798869bc325cce8c1f74322",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses algebraic witness existence for at least one graph. Its negation excludes all three witnesses, which answers each part of Question 3.17 through the passage from actions to algebra homomorphisms.",
+      "credit": "Arkadiusz Bochniak, Igor Chełstowski, Paweł Kasprzak, and Piotr M. Sołtan posed Question 3.17 in arXiv:2502.10521v2. The pinned TrureTuring result supplies the later universal algebraic exclusion.",
+      "motivation": "The three candidates have singular adjacency and distinct open neighborhoods. They test whether compact quantum group actions can agree after adjacency even when ordinary twin vertices are absent.",
+      "statement": "For each of the three classical graphs $K_2\\mathbin{\\square}K_5$, $C_4\\mathbin{\\square}C_3$, and the tesseract $Q_4$, does it have quantum twin vertices in the sense of Definition 3.8?\n\nThe Lean target asks whether, for at least one of these graphs $G$ and some unital complex algebra $B$, there are distinct unital complex algebra homomorphisms $\\rho_1,\\rho_2\\colon\\mathbb C^{V(G)}\\to B$ with $\\rho_1\\circ A_G=\\rho_2\\circ A_G$. For a pair of actions of the same compact quantum group $H$ on $G$, take $B=C(G)\\otimes C(H)$ and use the underlying algebra homomorphisms. Ruling out the algebraic witnesses therefore gives a negative answer for each of the three graphs.",
+      "title": "Do the K₂ □ K₅ prism, C₄ □ C₃, or the tesseract have quantum twin vertices? (Question 3.17)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题表达三张图中至少一张存在所述代数见证。否证逐图排除代数见证，再由紧量子群作用给出底层代数同态这一推论，逐一回答问题 3.17。",
+      "credit": "问题 3.17 由 Arkadiusz Bochniak、Igor Chełstowski、Paweł Kasprzak 和 Piotr M. Sołtan 在 arXiv:2502.10521v2 中提出。固定版本的 TrureTuring 声明随后给出三张图上的代数排除结论。",
+      "motivation": "三张候选图的邻接矩阵均奇异，且各顶点的开邻域互不相同。作者借此考察没有普通孪生顶点时，同一紧量子群的两个不同作用能否在与邻接算子复合后相同。",
+      "statement": "对经典图 $K_2\\mathbin{\\square}K_5$、$C_4\\mathbin{\\square}C_3$ 和四维超立方体图 $Q_4$，逐一判断它们是否具有定义 3.8 所说的量子孪生顶点。\n\nLean 目标问这三张图中是否至少有一张图 $G$，使得对某个含幺复代数 $B$，存在两个不同的保幺复代数同态 $\\rho_1,\\rho_2\\colon\\mathbb C^{V(G)}\\to B$，满足 $\\rho_1\\circ A_G=\\rho_2\\circ A_G$。对同一紧量子群 $H$ 在 $G$ 上的一对作用，取 $B=C(G)\\otimes C(H)$ 并取底层代数同态。因此，排除代数见证就能对三张图逐一给出否定答案。",
+      "title": "K₂ □ K₅ 棱柱图、C₄ □ C₃ 与四维超立方体的量子孪生顶点（问题 3.17）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015730-3302-bochniak-chelstowski-kasprzak-soltan-2025-quantum-twin-vertices",
+  "review_scope": {
+    "boundary_cases": "The cube uses Hamming distance one. The fixed products use the indicated factor orders. Singular adjacency is allowed, and equality is required on all adjacency outputs.",
+    "correspondence": {
+      "conclusion": "The positive Lean target is the negation of the universal algebraic exclusion. Refuting it by establishing universal exclusion settles all three source questions negatively.",
+      "correspondence": "From two distinct actions, retain the two underlying unital complex algebra homomorphisms into the shared tensor product codomain. Equality of the compositions becomes pointwise equality after adjacency. This forward implication transfers universal algebraic absence to the source.",
+      "definitions": "Definition 3.8 and equation (4) require distinct actions of one compact quantum group agreeing after adjacency. The manuscript and Lean use the pointwise complex function algebra and the usual adjacency matrix of each named graph.",
+      "hypotheses": "The target fixes finite simple graphs and takes an arbitrary unital associative complex algebra in the frozen Lean universe. The paper requires both maps to be graph actions of the same compact quantum group.",
+      "reviewer": "site-review-u_uXaicmkfkKd33nqa0dBYYaahfnd7B2AB4lUlN51Fk",
+      "scope": "The approved scope is Question 3.17 and its three named cases. An algebraic witness alone would require further argument to obtain an action witness. The opening question of Section 3.2 ranges over all finite classical simple graphs and has its own source coordinate.",
+      "source_statement": "Question 3.17 on page 13 asks whether each of the prism, the cycle product, and the tesseract has quantum twins. The preceding paragraph supplies its three referents."
+    },
+    "dependencies": "The target uses Mathlib graph products, cycle graphs, Hamming distance, adjacency matrices and AlgHom. The proof citation pins TrureTuring commit 127a4c4469f9961df7d842b65d95551a569210a7. The action-to-algebra passage is the manuscript's mathematical interpretation.",
+    "domains": "Graph vertices are Fin 2 × Fin 5, Fin 4 × Fin 3, and Fin 4 → Bool. Maps have domain V → ℂ and common codomain B with Ring and Algebra ℂ structure in Type.",
+    "nonvacuity": "The finite vertex types have ten, twelve and sixteen elements. The source asks about distinct pairs and the target quantifies over a concrete nonempty class of algebras that includes ℂ.",
+    "preparer": "site-publication-6347bc417b385993f798869bc325cce8c1f74322",
+    "reviewer": "site-review-u_uXaicmkfkKd33nqa0dBYYaahfnd7B2AB4lUlN51Fk",
+    "source_sha256": "3346ae5796291b49cf01354a202ed9626763966e5a4e5445e1022639d2eca4a5",
+    "target_digest": "4399b1d09d0c6b563e9d8d2135b969a780a31459906e9d6bbd3eba6be6029900"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arkadiusz Bochniak",
+      "Igor Chełstowski",
+      "Paweł Kasprzak",
+      "Piotr M. Sołtan"
+    ],
+    "locator": "§3.2, Question 3.17, p. 13 (PDF p. 13), and its immediately preceding paragraph. “Do the above-mentioned graphs possess quantum twin vertices?”",
+    "path": "README.md",
+    "prior_credit": "Bochniak, Chełstowski, Kasprzak, and Sołtan asked Question 3.17 in the paper. TrureTuring proves the stronger algebraic exclusion for all three graphs in D5.S3.Quantum.BochniakChelstowskiKasprzakSoltanQuantumTwins.result at 127a4c4469f9961df7d842b65d95551a569210a7.",
+    "revision": "6347bc417b385993f798869bc325cce8c1f74322",
+    "sha256": "3346ae5796291b49cf01354a202ed9626763966e5a4e5445e1022639d2eca4a5"
+  },
+  "source_digest": "3346ae5796291b49cf01354a202ed9626763966e5a4e5445e1022639d2eca4a5",
+  "sources": {
+    "README.md": {
+      "sha256": "3346ae5796291b49cf01354a202ed9626763966e5a4e5445e1022639d2eca4a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\nopen Classical in\n/-- The adjacency matrix acting on complex functions on the vertices. -/\nnoncomputable def BochniakQuantumTwins.adjacencyOperator {V : Type} [Fintype V]\n    (G : SimpleGraph V) : (V → ℂ) →ₗ[ℂ] (V → ℂ) :=\n  Matrix.toLin' (G.adjMatrix ℂ)\n\n/-- Two distinct algebra homomorphisms agreeing on every adjacency output. -/\ndef BochniakQuantumTwins.HasTwinsIn {V : Type} [Fintype V]\n    (G : SimpleGraph V) (B : Type) [Ring B] [Algebra ℂ B] : Prop :=\n  ∃ ρ₁ ρ₂ : (V → ℂ) →ₐ[ℂ] B, ρ₁ ≠ ρ₂ ∧\n    ∀ f, ρ₁ (BochniakQuantumTwins.adjacencyOperator G f) =\n      ρ₂ (BochniakQuantumTwins.adjacencyOperator G f)\n\nabbrev BochniakQuantumTwins.prism : SimpleGraph (Fin 2 × Fin 5) :=\n  completeGraph (Fin 2) □ completeGraph (Fin 5)\n\nabbrev BochniakQuantumTwins.cycleProduct : SimpleGraph (Fin 4 × Fin 3) :=\n  cycleGraph 4 □ cycleGraph 3\n\nabbrev BochniakQuantumTwins.tesseract : SimpleGraph (Fin 4 → Bool) :=\n  { Adj u v := hammingDist u v = 1\n    symm := ⟨fun _ _ h => by rwa [hammingDist_comm]⟩\n    loopless := ⟨fun _ h => by simp at h⟩ }\n\n/-- Existence for at least one graph, expressed as the negation of universal absence. -/\ndef wishpool_target_prop : Prop :=\n  ¬ (∀ (B : Type) [Ring B] [Algebra ℂ B],\n    ¬ BochniakQuantumTwins.HasTwinsIn BochniakQuantumTwins.prism B ∧\n    ¬ BochniakQuantumTwins.HasTwinsIn BochniakQuantumTwins.cycleProduct B ∧\n    ¬ BochniakQuantumTwins.HasTwinsIn BochniakQuantumTwins.tesseract B)\n",
+    "state": "preparing",
+    "target_digest": "4399b1d09d0c6b563e9d8d2135b969a780a31459906e9d6bbd3eba6be6029900"
+  },
+  "target_id": "proposition"
+}
